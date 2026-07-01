@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Maman Brigitte 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --blush:    #FFF0F3;
+  --poudre:   #F8C8D4;
+  --rose:     #E8829A;
+  --rose-dk:  #C2547A;
+  --rose-deep:#8B2252;
+  --gold:     #D4A843;
+  --gold-lt:  #F0C86A;
+  --ink:      #2A1020;
+  --muted:    #8A5870;
+}
+
+html, body { height:100%; background:var(--blush); color:var(--ink); overflow:hidden; }
+
+/* ── SLIDER ── */
+.slider { width:100vw; height:100vh; overflow:hidden; position:relative; }
+.track {
+  display:flex;
+  width:calc(9 * 100vw);
+  height:100vh;
+  transition:transform .85s cubic-bezier(.77,0,.18,1);
+}
+
+/* ── PAGE ── */
+.page {
+  width:100vw; height:100vh;
+  overflow-y:auto; overflow-x:hidden;
+  display:flex; flex-direction:column;
+  align-items:center;
+  padding:52px 28px 110px;
+  position:relative;
+  scrollbar-width:thin;
+  scrollbar-color:var(--rose) transparent;
+}
+.page::-webkit-scrollbar { width:4px; }
+.page::-webkit-scrollbar-thumb { background:var(--rose); border-radius:4px; }
+
+.inner { width:100%; max-width:640px; text-align:center; position:relative; z-index:2; }
+
+/* ── TYPOGRAPHY ── */
+.eyebrow {
+  font-family:'Nunito',sans-serif;
+  font-size:.82rem; font-weight:700;
+  letter-spacing:.28em; text-transform:uppercase;
+  color:var(--rose-dk); margin-bottom:14px;
+}
+
+.display {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,6vw,3.6rem);
+  font-weight:700; line-height:1.2;
+  color:var(--rose-deep); margin-bottom:20px;
+}
+.display em { font-style:italic; color:var(--rose-dk); }
+
+.name-hero {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,8.5vw,5.2rem);
+  font-weight:700; letter-spacing:.06em; line-height:1.1;
+  color:var(--rose-deep);
+  text-shadow:0 0 40px rgba(194,84,122,.25);
+  animation:name-glow 3s ease-in-out infinite;
+  margin:14px 0;
+}
+@keyframes name-glow {
+  0%,100%{ text-shadow:0 0 20px rgba(194,84,122,.2); }
+  50%    { text-shadow:0 0 50px rgba(194,84,122,.6), 0 0 80px rgba(212,168,67,.3); }
+}
+
+.body {
+  font-family:'Nunito',sans-serif;
+  font-size:clamp(1.15rem,3.2vw,1.5rem);
+  font-weight:400; line-height:2.1; color:var(--ink);
+}
+.body strong { font-weight:700; color:var(--rose-dk); }
+
+.pull {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:clamp(1.2rem,3.8vw,1.85rem);
+  line-height:1.75; color:var(--rose-dk); margin:24px 0;
+}
+
+/* ── SEPARATOR ── */
+.sep { display:flex; align-items:center; gap:12px; margin:24px auto; width:220px; }
+.sl  { flex:1; height:1px; background:linear-gradient(to right, transparent, var(--rose)); }
+.slr { flex:1; height:1px; background:linear-gradient(to left, transparent, var(--rose)); }
+.sd  { width:7px; height:7px; border-radius:50%; background:var(--rose); }
+
+/* ── VERSE BOX ── */
+.vbox {
+  border-left:3px solid var(--rose);
+  border-radius:0 10px 10px 0;
+  background:rgba(248,200,212,.25);
+  padding:22px 26px; margin:22px 0; text-align:left;
+}
+.vtext {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:clamp(1.1rem,3vw,1.5rem); line-height:1.85; color:var(--ink);
+}
+.vref {
+  font-family:'Nunito',sans-serif; font-size:.82rem; font-weight:700;
+  letter-spacing:.15em; text-transform:uppercase; color:var(--rose-dk); margin-top:10px;
+}
+
+/* ── SIGNATURE ── */
+.sig {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:clamp(1.3rem,4vw,2rem); color:var(--rose-dk); margin-top:28px;
+}
+
+/* ────────────────────────────────
+   PAGE BACKGROUNDS
+──────────────────────────────── */
+#p1 { background:linear-gradient(160deg, #fff5f8 0%, #ffe4ec 50%, #ffd6e7 100%); }
+#p2 { background:linear-gradient(160deg, #fff0f5 0%, #fce4ee 100%); }
+#p3 { background:linear-gradient(160deg, #fdf5f8 0%, #f9e0ec 100%); }
+#p4 { background:linear-gradient(160deg, #fff8f0 0%, #fde8d4 60%, #fad0e0 100%); }
+#p5 { background:linear-gradient(160deg, #fff0f5 0%, #fce4ee 50%, #ffe0d0 100%); }
+#p6 { background:linear-gradient(160deg, #fef5f8 0%, #fddde8 100%); }
+#p7 { background:linear-gradient(160deg, #fffaf8 0%, #fce8e0 100%); }
+#p8 { background:linear-gradient(160deg, #fff0f5 0%, #ffe4d0 50%, #ffd6e8 100%); }
+#p9 { background:linear-gradient(160deg, #fff5f8 0%, #fde4ee 60%, #ffd6e0 100%); }
+
+/* ────────────────────────────────
+   ANIMATIONS
+──────────────────────────────── */
+
+/* Floating hearts bg */
+.hearts-bg {
+  position:absolute; inset:0; overflow:hidden;
+  pointer-events:none; z-index:0;
+}
+.hbg {
+  position:absolute; font-size:var(--s);
+  opacity:var(--op);
+  animation:float-up var(--d) ease-in-out infinite var(--dl);
+}
+@keyframes float-up {
+  0%   { transform:translateY(0) rotate(var(--r1)) scale(1); opacity:var(--op); }
+  50%  { transform:translateY(-30px) rotate(var(--r2)) scale(1.1); opacity:calc(var(--op)*1.5); }
+  100% { transform:translateY(0) rotate(var(--r1)) scale(1); opacity:var(--op); }
+}
+
+/* Page 1 — staggered reveal handled by JS */
+@keyframes fadeSlideUp {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.reveal { opacity:0; }
+.reveal.go { animation:fadeSlideUp .8s forwards; }
+
+/* Page 3 — hand SVG */
+.hand-scene {
+  width:100%; max-width:320px;
+  margin:0 auto 28px;
+  position:relative; height:160px;
+}
+.hand-svg {
+  position:absolute; bottom:0;
+  animation:hand-reach 3s ease-in-out infinite;
+  transform-origin:bottom center;
+}
+.hand-svg.left  { left:0;  animation-name:hand-left; }
+.hand-svg.right { right:0; animation-name:hand-right; }
+@keyframes hand-left {
+  0%,100%{ transform:translateX(0) rotate(-12deg); opacity:.7; }
+  50%    { transform:translateX(30px) rotate(-4deg); opacity:1; }
+}
+@keyframes hand-right {
+  0%,100%{ transform:translateX(0) rotate(12deg); opacity:.7; }
+  50%    { transform:translateX(-30px) rotate(4deg); opacity:1; }
+}
+.heart-between {
+  position:absolute; left:50%; top:30px;
+  transform:translateX(-50%);
+  font-size:2.4rem;
+  animation:heart-beat-mid 1.6s ease-in-out infinite;
+}
+@keyframes heart-beat-mid {
+  0%,100%{ transform:translateX(-50%) scale(1); }
+  14%    { transform:translateX(-50%) scale(1.25); }
+  28%    { transform:translateX(-50%) scale(1); }
+  42%    { transform:translateX(-50%) scale(1.15); }
+}
+
+/* Moment items */
+.moment {
+  font-family:'Nunito',sans-serif;
+  font-size:clamp(1.1rem,3vw,1.45rem); font-weight:600;
+  color:var(--rose-dk); padding:9px 0;
+  opacity:0; transform:translateY(12px);
+  transition:opacity .55s, transform .55s;
+}
+.moment.show { opacity:1; transform:translateY(0); }
+
+/* Page 4 — radial glow */
+.radial-glow {
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(ellipse 55% 45% at 50% 48%,
+    rgba(212,168,67,.22) 0%, rgba(232,130,154,.12) 45%, transparent 70%);
+  animation:glow-breathe 4s ease-in-out infinite;
+}
+@keyframes glow-breathe {
+  0%,100%{ transform:scale(1); opacity:.7; }
+  50%    { transform:scale(1.12); opacity:1; }
+}
+
+/* Page 5 — petals */
+.petal-layer { position:fixed; inset:0; pointer-events:none; z-index:10; overflow:hidden; display:none; }
+.petal {
+  position:absolute; top:-30px; font-size:var(--ps);
+  animation:petal-fall var(--pd) linear infinite var(--pdl);
+}
+@keyframes petal-fall {
+  0%  { transform:translateY(0) rotate(0deg) translateX(0); opacity:.85; }
+  40% { transform:translateY(45vh) rotate(160deg) translateX(15px); opacity:.6; }
+  100%{ transform:translateY(110vh) rotate(350deg) translateX(-8px); opacity:0; }
+}
+
+/* Page 6 — big heart pulse behind */
+.heart-pulse-bg {
+  position:absolute; left:50%; top:48%;
+  transform:translate(-50%,-50%);
+  font-size:min(55vw,380px);
+  opacity:.06; pointer-events:none; z-index:0;
+  animation:big-heart 1.7s ease-in-out infinite;
+}
+@keyframes big-heart {
+  0%,100%{ transform:translate(-50%,-50%) scale(1); }
+  14%    { transform:translate(-50%,-50%) scale(1.08); }
+  28%    { transform:translate(-50%,-50%) scale(1); }
+  42%    { transform:translate(-50%,-50%) scale(1.05); }
+}
+
+/* Page 7 — letter lines */
+.letter-line {
+  font-family:'Nunito',sans-serif;
+  font-size:clamp(1.1rem,3vw,1.45rem); font-weight:400;
+  line-height:2.1; color:var(--ink); text-align:left;
+  opacity:0; transform:translateY(8px);
+  transition:opacity .55s, transform .55s;
+}
+.letter-line.show { opacity:1; transform:translateY(0); }
+.letter-line strong { font-weight:700; color:var(--rose-dk); }
+
+/* Page 8 — cake bounce */
+.cake-wrap {
+  font-size:5.5rem; display:inline-block;
+  opacity:0;
+  animation:cake-in .9s cubic-bezier(.68,-.55,.27,1.55) .5s forwards;
+}
+@keyframes cake-in {
+  0%  { transform:scale(0) rotate(-10deg); opacity:0; }
+  65% { transform:scale(1.15) rotate(3deg); opacity:1; }
+  100%{ transform:scale(1) rotate(0deg); opacity:1; }
+}
+
+/* Confetti */
+.confetti-layer { position:fixed; inset:0; pointer-events:none; z-index:10; overflow:hidden; display:none; }
+.cpiece {
+  position:absolute; top:-12px;
+  animation:cfall var(--cd) linear infinite var(--cdl);
+  border-radius:var(--cr);
+}
+@keyframes cfall {
+  0%  { transform:translateY(0) rotate(0deg); opacity:1; }
+  100%{ transform:translateY(110vh) rotate(720deg); opacity:0; }
+}
+
+/* Page 9 — scintillement signature */
+@keyframes shimmer {
+  0%,100%{ opacity:.7; filter:drop-shadow(0 0 4px rgba(194,84,122,.2)); }
+  50%    { opacity:1;  filter:drop-shadow(0 0 14px rgba(194,84,122,.7)); }
+}
+.sig { animation:shimmer 2.5s ease-in-out infinite; }
+
+/* Star ornament gentle */
+.star-gentle {
+  display:inline-block; color:var(--rose);
+  opacity:.4; font-size:1.1rem; letter-spacing:.35em;
+  margin-bottom:22px;
+}
+
+/* Play button */
+.play-btn {
+  margin-top:26px;
+  background:transparent;
+  border:2px solid var(--rose);
+  color:var(--rose-deep);
+  font-family:'Nunito',sans-serif;
+  font-size:1.05rem; font-weight:700;
+  letter-spacing:.05em;
+  padding:13px 30px; border-radius:50px;
+  cursor:pointer; transition:all .3s;
+}
+.play-btn:hover { background:var(--rose); color:#fff; }
+
+/* ── NAV ── */
+.nav {
+  position:fixed; bottom:0; left:0; right:0; z-index:50;
+  display:flex; align-items:center; justify-content:center; gap:18px;
+  padding:16px 24px 22px;
+  background:linear-gradient(to top, rgba(255,240,243,.98) 60%, transparent);
+}
+.nbtn {
+  background:transparent;
+  border:1.5px solid rgba(232,130,154,.6);
+  color:var(--rose-dk); font-size:1.2rem;
+  width:44px; height:44px; border-radius:50%;
+  cursor:pointer; transition:all .3s;
+  display:flex; align-items:center; justify-content:center;
+}
+.nbtn:hover { background:rgba(232,130,154,.15); }
+.nbtn:disabled { opacity:.25; cursor:default; }
+.dots { display:flex; gap:8px; align-items:center; }
+.dot { width:7px; height:7px; border-radius:50%; background:rgba(232,130,154,.3); cursor:pointer; transition:all .3s; }
+.dot.on { background:var(--rose); transform:scale(1.4); }
+.counter {
+  position:fixed; top:18px; right:22px; z-index:50;
+  font-family:'Nunito',sans-serif; font-size:.82rem; font-weight:700;
+  letter-spacing:.1em; color:var(--muted);
+}
+</style>
+</head>
+<body>
+
+<div class="petal-layer" id="petalLayer"></div>
+<div class="confetti-layer" id="confettiLayer"></div>
+<div class="counter"><span id="cur">1</span> / 9</div>
+
+<div class="slider">
+ <div class="track" id="track">
+
+  <!-- PAGE 1 — Ouverture -->
+  <div class="page" id="p1">
+   <div class="hearts-bg" id="hbg1"></div>
+   <div class="inner">
+    <div class="star-gentle">✦ ✦ ✦</div>
+    <p class="pull reveal" id="r1a">Il existe des femmes qui portent le monde sans jamais plier,</p>
+    <p class="pull reveal" id="r1b">qui donnent sans jamais compter,</p>
+    <p class="pull reveal" id="r1c">qui aiment sans jamais s'arrêter.</p>
+    <div class="sep reveal" id="r1d"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <p class="body reveal" id="r1e">Cette femme là...</p>
+    <div class="name-hero reveal" id="r1f">c'est toi,<br>Maman.</div>
+   </div>
+  </div>
+
+  <!-- PAGE 2 — Née pour être forte -->
+  <div class="page" id="p2">
+   <div class="hearts-bg" id="hbg2"></div>
+   <div class="inner">
+    <div style="font-size:3rem;margin-bottom:18px">🕯️</div>
+    <p class="eyebrow">2 juillet 1962</p>
+    <h2 class="display">Née pour<br><em>être forte</em></h2>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <p class="body">
+      Une vie commence.<br>
+      Une vie qui n'allait pas être simple.<br>
+      Des épreuves. Des départs. Des silences douloureux.<br><br>
+      Tu as quitté la maison.<br>
+      Ce n'était pas un abandon.<br>
+      C'était la décision courageuse d'une femme<br>
+      qui refusait de se laisser briser.
+    </p>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <p class="pull">
+      À chaque tempête, tu es restée debout.<br>
+      Pas parce que c'était facile.<br>
+      Mais parce que tu es <em>Brigitte.</em>
+    </p>
+   </div>
+  </div>
+
+  <!-- PAGE 3 — Présente quand ça comptait -->
+  <div class="page" id="p3">
+   <div class="hearts-bg" id="hbg3"></div>
+   <div class="inner">
+    <!-- Hand animation scene -->
+    <div class="hand-scene">
+      <div class="heart-between">💗</div>
+      <svg class="hand-svg left" width="90" height="110" viewBox="0 0 90 110" fill="none">
+        <path d="M45 100 C20 80 10 60 15 35 C18 18 30 10 40 18 C44 10 56 10 58 22 C65 15 75 20 72 38 C78 35 85 42 80 58 C75 72 60 88 45 100Z" fill="#E8829A" opacity=".7"/>
+        <path d="M45 95 C25 78 16 60 20 38 C22 25 32 18 40 24" stroke="#C2547A" stroke-width="1.5" fill="none" opacity=".5"/>
+        <rect x="38" y="98" width="14" height="12" rx="3" fill="#F8C8D4"/>
+        <rect x="30" y="108" width="30" height="8" rx="4" fill="#F8C8D4"/>
+      </svg>
+      <svg class="hand-svg right" width="90" height="110" viewBox="0 0 90 110" fill="none">
+        <path d="M45 100 C70 80 80 60 75 35 C72 18 60 10 50 18 C46 10 34 10 32 22 C25 15 15 20 18 38 C12 35 5 42 10 58 C15 72 30 88 45 100Z" fill="#E8829A" opacity=".7"/>
+        <path d="M45 95 C65 78 74 60 70 38 C68 25 58 18 50 24" stroke="#C2547A" stroke-width="1.5" fill="none" opacity=".5"/>
+        <rect x="38" y="98" width="14" height="12" rx="3" fill="#F8C8D4"/>
+        <rect x="30" y="108" width="30" height="8" rx="4" fill="#F8C8D4"/>
+      </svg>
+    </div>
+    <p class="eyebrow">Les moments qui comptent</p>
+    <h2 class="display">Présente quand<br><em>ça comptait</em></h2>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <p class="body">
+      Tu n'as peut être pas toujours été là physiquement.<br>
+      Mais aux moments où ma vie a basculé...<br>
+      <strong>tu étais là.</strong>
+    </p>
+    <div style="margin:26px 0;display:flex;flex-direction:column;gap:8px" id="moments">
+      <div class="moment">🌸 &nbsp; La maladie</div>
+      <div class="moment">🌸 &nbsp; Le baptême</div>
+      <div class="moment">🌸 &nbsp; Le diplôme</div>
+      <div class="moment">🌸 &nbsp; Les proclamations</div>
+    </div>
+    <p class="body">
+      À chaque moment important, malgré tes occupations,<br>
+      malgré la distance...<br>
+      tu trouvais le chemin jusqu'à moi.<br><br>
+      <strong>Et ça, Maman, je ne l'oublierai jamais.</strong>
+    </p>
+   </div>
+  </div>
+
+  <!-- PAGE 4 — Foi inébranlable -->
+  <div class="page" id="p4">
+   <div class="radial-glow"></div>
+   <div class="hearts-bg" id="hbg4"></div>
+   <div class="inner">
+    <div style="font-size:3.5rem;margin-bottom:16px;animation:glow-breathe 3s ease-in-out infinite;display:inline-block">✨</div>
+    <p class="eyebrow">Sa force intérieure</p>
+    <h2 class="display">Une foi<br><em>inébranlable</em></h2>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <p class="body">
+      Tu aurais pu abandonner Dieu.<br>
+      Avec tout ce que tu as vécu,<br>
+      personne ne t'aurait jugée.<br><br>
+      Mais tu as choisi de rester.<br>
+      <strong>Ancrée. Confiante. Fidèle.</strong><br><br>
+      Ce "Fais confiance à Dieu"<br>
+      que tu répètes encore aujourd'hui...<br>
+      il résonne en moi chaque jour.
+    </p>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <div class="vbox">
+      <p class="vtext">Cherche en premier lieu le royaume de Dieu et sa justice,<br>et toutes ces choses vous seront données par-dessus.</p>
+      <p class="vref">Matthieu 6 : 33</p>
+    </div>
+   </div>
+  </div>
+
+  <!-- PAGE 5 — Belle comme le premier jour -->
+  <div class="page" id="p5">
+   <div class="hearts-bg" id="hbg5"></div>
+   <div class="inner">
+    <div style="font-size:3rem;margin-bottom:16px">🌺</div>
+    <p class="eyebrow">64 ans de grâce</p>
+    <h2 class="display">Belle comme<br><em>le premier jour</em></h2>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <p class="body">
+      64 ans.<br>
+      Et zéro ride.<br><br>
+      Parce que la grâce, ça ne vieillit pas.<br>
+      Parce que la bonté, ça illumine un visage.<br>
+      Parce que toi, Maman...<br>
+      tu as toujours été et tu seras toujours<br>
+      <strong>magnifique.</strong>
+    </p>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <p class="pull">
+      La beauté extérieure séduit les yeux,<br>
+      mais la beauté intérieure captive le cœur.
+    </p>
+   </div>
+  </div>
+
+  <!-- PAGE 6 — Cœur en or -->
+  <div class="page" id="p6">
+   <div class="heart-pulse-bg">💗</div>
+   <div class="inner">
+    <p class="eyebrow">Son amour sans limite</p>
+    <h2 class="display">Ton cœur<br><em>en or</em></h2>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <p class="body">
+      Tu as vécu des choses qui brisent.<br>
+      Des douleurs que je ne peux même pas imaginer.<br>
+      Et pourtant...<br>
+      <strong>ton cœur est resté entier.</strong><br><br>
+      Capable d'aimer encore.<br>
+      Même ceux qui t'ont fait du mal.<br><br>
+      Ce cœur là, Maman...<br>
+      c'est le plus beau que j'aie jamais connu.
+    </p>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <div class="vbox">
+      <p class="vtext">L'amour est patient, l'amour est plein de bonté.<br>Il ne se réjouit pas de l'injustice,<br>mais il se réjouit de la vérité.</p>
+      <p class="vref">1 Corinthiens 13 : 4 – 6</p>
+    </div>
+   </div>
+  </div>
+
+  <!-- PAGE 7 — Mon modèle -->
+  <div class="page" id="p7">
+   <div class="hearts-bg" id="hbg7"></div>
+   <div class="inner">
+    <p class="eyebrow">Une lettre pour toi</p>
+    <h2 class="display"><em>Mon modèle</em></h2>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <div id="letterLines" style="display:flex;flex-direction:column;gap:0">
+      <p class="letter-line">Maman,</p>
+      <p class="letter-line">&nbsp;</p>
+      <p class="letter-line">La femme forte que je rêve de devenir...</p>
+      <p class="letter-line"><strong>c'est toi.</strong></p>
+      <p class="letter-line">&nbsp;</p>
+      <p class="letter-line">Ta résilience. Ta foi. Ta douceur malgré tout.</p>
+      <p class="letter-line">Ta façon d'aimer sans condition.</p>
+      <p class="letter-line">&nbsp;</p>
+      <p class="letter-line">Je le dis peut être souvent.</p>
+      <p class="letter-line">Mais c'est parce que c'est vrai.</p>
+      <p class="letter-line">&nbsp;</p>
+      <p class="letter-line">Tu es mon modèle.</p>
+      <p class="letter-line">Tu es ma référence.</p>
+      <p class="letter-line"><strong>Tu es ma fierté.</strong></p>
+      <p class="letter-line">&nbsp;</p>
+      <p class="letter-line">Ta foi est une grande inspiration pour moi.</p>
+      <p class="letter-line">Tu n'as peut être pas toujours été là physiquement</p>
+      <p class="letter-line">mais tu as toujours été dans mon cœur.</p>
+      <p class="letter-line">Et c'est là que tu resteras.</p>
+    </div>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <div class="vbox">
+      <p class="vtext">Elle est revêtue de force et de dignité,<br>et elle rit de l'avenir.</p>
+      <p class="vref">Proverbes 31 : 25</p>
+    </div>
+   </div>
+  </div>
+
+  <!-- PAGE 8 — Gâteau -->
+  <div class="page" id="p8">
+   <div class="inner">
+    <div class="cake-wrap" id="cake">🎂</div>
+    <h2 class="display" style="margin-top:12px"><em>Joyeux Anniversaire !</em></h2>
+    <p class="pull" style="font-size:clamp(1.3rem,4vw,2.1rem);color:var(--rose-dk);margin:6px 0 20px">
+      Mwaka Muya Mubimpe, Mama ! 🎉
+    </p>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <p class="body">
+      64 bougies pour 64 années<br>
+      de grâce, de force et d'amour.<br><br>
+      Que Dieu continue de te garder,<br>
+      de te bénir,<br>
+      et de te couvrir de Sa lumière.
+    </p>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <div class="vbox">
+      <p class="vtext">Que l'Éternel te bénisse et te garde !<br>Que l'Éternel fasse briller sa face sur toi,<br>et qu'il t'accorde sa grâce !</p>
+      <p class="vref">Nombres 6 : 24 – 25</p>
+    </div>
+    <button class="play-btn" id="playBtn" onclick="playHB()">🎵 &nbsp; Jouer Joyeux Anniversaire</button>
+   </div>
+  </div>
+
+  <!-- PAGE 9 — Clôture -->
+  <div class="page" id="p9">
+   <div class="hearts-bg" id="hbg9"></div>
+   <div class="inner">
+    <div style="font-size:3rem;margin-bottom:16px;animation:shimmer 2.5s ease-in-out infinite;display:inline-block">🌸</div>
+    <h2 class="display">Je t'aime,<br><em>Maman.</em></h2>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <p class="body">
+      Plus que les mots ne pourront jamais le dire.<br>
+      Tu es dans mon cœur,<br>
+      aujourd'hui et pour toujours.<br><br>
+      Tu as vécu pire dans ta vie.<br>
+      Mais malgré tout ça,<br>
+      tu es restée forte, travailleuse,<br>
+      ancrée en Dieu et amoureuse.<br><br>
+      <strong>Je t'aime tant.</strong>
+    </p>
+    <div class="sep"><div class="sl"></div><div class="sd"></div><div class="slr"></div></div>
+    <div class="vbox">
+      <p class="vtext">Car moi, je connais les projets que j'ai formés sur vous,<br>projets de paix et non de malheur,<br>afin de vous donner un avenir et de l'espérance.</p>
+      <p class="vref">Jérémie 29 : 11</p>
+    </div>
+    <p class="sig">Shekinah, ta cadette 🤍</p>
+   </div>
+  </div>
+
+ </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nbtn" id="prev" onclick="go(-1)" disabled>←</button>
+  <div class="dots" id="dots"></div>
+  <button class="nbtn" id="next" onclick="go(1)">→</button>
+</nav>
+
+<script>
+/* ── FLOATING HEARTS BACKGROUND ── */
+function makeHearts(id, count){
+  const c=document.getElementById(id);
+  if(!c) return;
+  const emojis=['💗','🌸','💕','✿','🌷','💖'];
+  for(let i=0;i<count;i++){
+    const h=document.createElement('div');
+    h.className='hbg';
+    const op=.04+Math.random()*.1;
+    h.style.cssText=`
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --s:${1+Math.random()*2.2}rem;
+      --op:${op};
+      --d:${3+Math.random()*5}s;
+      --dl:${Math.random()*5}s;
+      --r1:${-15+Math.random()*30}deg;
+      --r2:${-15+Math.random()*30}deg;
+    `;
+    h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    c.appendChild(h);
+  }
+}
+['hbg1','hbg2','hbg3','hbg4','hbg5','hbg7','hbg9'].forEach(id=>makeHearts(id,18));
+
+/* ── SLIDER ── */
+const total=9; let cur=1;
+const track=document.getElementById('track');
+const dotsEl=document.getElementById('dots');
+for(let i=1;i<=total;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===1?' on':'');
+  d.onclick=()=>goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function goTo(n){
+  if(n<1||n>total) return;
+  stopPetals(); stopConfetti();
+  cur=n;
+  track.style.transform=`translateX(${-(n-1)*100}vw)`;
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===n-1));
+  document.getElementById('cur').textContent=n;
+  document.getElementById('prev').disabled=n===1;
+  document.getElementById('next').disabled=n===total;
+  onEnter(n);
+}
+function go(d){ goTo(cur+d); }
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') go(1);
+  if(e.key==='ArrowLeft')  go(-1);
+});
+
+/* ── ENTER HOOKS ── */
+function onEnter(n){
+  if(n===1) revealP1();
+  if(n===3) revealMoments();
+  if(n===5) startPetals();
+  if(n===7) revealLetter();
+  if(n===8){ resetCake(); startConfetti(); }
+}
+
+/* Page 1 */
+function revealP1(){
+  const ids=['r1a','r1b','r1c','r1d','r1e','r1f'];
+  const delays=[400,1100,1800,2500,2900,3400];
+  ids.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    setTimeout(()=>el.classList.add('go'), delays[i]);
+  });
+}
+setTimeout(revealP1,100);
+
+/* Page 3 */
+function revealMoments(){
+  document.querySelectorAll('.moment').forEach((m,i)=>{
+    m.classList.remove('show');
+    setTimeout(()=>m.classList.add('show'), 300+i*500);
+  });
+}
+
+/* Page 5 — petals */
+let petalInt=null;
+function startPetals(){
+  const layer=document.getElementById('petalLayer');
+  layer.style.display='block'; layer.innerHTML='';
+  const e=['🌸','🌺','🌷','🌼','💮','🌹'];
+  function sp(){
+    const p=document.createElement('div');
+    p.className='petal';
+    p.textContent=e[Math.floor(Math.random()*e.length)];
+    const dur=5+Math.random()*5;
+    p.style.cssText=`left:${Math.random()*100}%;--ps:${.9+Math.random()*.9}rem;--pd:${dur}s;--pdl:0s;animation-duration:${dur}s;`;
+    layer.appendChild(p);
+    setTimeout(()=>p.remove(),(dur+.3)*1000);
+  }
+  for(let i=0;i<14;i++) setTimeout(sp,Math.random()*2500);
+  petalInt=setInterval(sp,650);
+}
+function stopPetals(){
+  clearInterval(petalInt);
+  document.getElementById('petalLayer').style.display='none';
+}
+
+/* Page 7 — letter */
+function revealLetter(){
+  document.querySelectorAll('.letter-line').forEach((l,i)=>{
+    l.classList.remove('show');
+    setTimeout(()=>l.classList.add('show'), 150+i*110);
+  });
+}
+
+/* Page 8 */
+function resetCake(){
+  const c=document.getElementById('cake');
+  c.style.animation='none'; void c.offsetWidth;
+  c.style.opacity='0';
+  c.style.animation='cake-in .9s cubic-bezier(.68,-.55,.27,1.55) .5s forwards';
+}
+
+let confInt=null;
+function startConfetti(){
+  const layer=document.getElementById('confettiLayer');
+  layer.style.display='block'; layer.innerHTML='';
+  const cols=['#E8829A','#F8C8D4','#C2547A','#D4A843','#FFB6C1','#FF69B4','#fff','#FFCBA4'];
+  function sc(){
+    const c=document.createElement('div');
+    c.className='cpiece';
+    const dur=2.5+Math.random()*3.5;
+    const sz=5+Math.random()*10;
+    c.style.cssText=`
+      left:${Math.random()*100}%;
+      background:${cols[Math.floor(Math.random()*cols.length)]};
+      width:${sz}px;height:${sz}px;
+      --cr:${Math.random()>.5?'50%':'3px'};
+      --cd:${dur}s;--cdl:0s;
+      animation-duration:${dur}s;
+    `;
+    layer.appendChild(c);
+    setTimeout(()=>c.remove(),(dur+.1)*1000);
+  }
+  for(let i=0;i<40;i++) setTimeout(sc,Math.random()*1500);
+  confInt=setInterval(sc,220);
+}
+function stopConfetti(){
+  clearInterval(confInt);
+  document.getElementById('confettiLayer').style.display='none';
+}
+
+/* ── HAPPY BIRTHDAY ── */
+let actx=null;
+function playHB(){
+  if(!actx) actx=new(window.AudioContext||window.webkitAudioContext)();
+  const btn=document.getElementById('playBtn');
+  btn.disabled=true; btn.textContent='🎵  En cours...';
+  const T=0.55;
+  const notes=[
+    [262,1],[262,.5],[294,1.5],[262,1.5],[349,1.5],[330,3],
+    [262,1],[262,.5],[294,1.5],[262,1.5],[392,1.5],[349,3],
+    [262,1],[262,.5],[523,1.5],[440,1.5],[349,1.5],[330,1.5],[294,3],
+    [466,1],[466,.5],[440,1.5],[349,1.5],[392,1.5],[349,4]
+  ];
+  let t=actx.currentTime+.1;
+  notes.forEach(([f,b])=>{
+    const osc=actx.createOscillator();
+    const g=actx.createGain();
+    osc.connect(g); g.connect(actx.destination);
+    osc.type='triangle';
+    osc.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(.22,t+.04);
+    g.gain.setValueAtTime(.22,t+b*T-.07);
+    g.gain.linearRampToValueAtTime(0,t+b*T);
+    osc.start(t); osc.stop(t+b*T);
+    t+=b*T;
+  });
+  const tot=notes.reduce((s,[,b])=>s+b*T,0);
+  setTimeout(()=>{ btn.disabled=false; btn.innerHTML='🎵 &nbsp; Rejouer'; },tot*1000+300);
+}
+</script>
+</body>
+</html>
